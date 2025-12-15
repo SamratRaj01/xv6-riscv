@@ -8,6 +8,21 @@
 #include "vm.h"
 
 uint64
+sys_trace(void)
+{
+    struct proc *p = myproc();
+    int mask;
+
+    // fetch first syscall argument (mask)
+    mask = p->trapframe->a0;
+
+    // set the tracemask for this process
+    p->tracemask = mask;
+
+    return 0;
+}
+
+uint64
 sys_exit(void)
 {
   int n;

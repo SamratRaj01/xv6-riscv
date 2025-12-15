@@ -61,13 +61,12 @@ void find(char *path, char *filename) {
             continue;
 
         if (st.type == T_DIR) {
-            // Recurse
-            find(buf, filename);
-        } else {
-            // File match?
-            if (strcmp(de.name, filename) == 0)
-                printf("%s\n", buf);
-        }
+    find(buf, filename);
+} else {
+    if (strcmp(de.name, filename) == 0)
+        printf("%s\n", buf);
+}
+
     }
     close(fd);
 }

@@ -299,6 +299,9 @@ kfork(void)
   release(&wait_lock);
 
   acquire(&np->lock);
+
+  np->tracemask = p->tracemask;  // propagate trace settings
+
   np->state = RUNNABLE;
   release(&np->lock);
 
